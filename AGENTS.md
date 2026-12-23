@@ -7,4 +7,6 @@ Read these documents in full before proposing or making project changes.
 - [Asset curation guide](docs/asset-curation.md) for maintainer curation, attribution, and permissions.
 - [Contributing guide](CONTRIBUTING.md) for the Git and GitHub workflow, review expectations, and licensing.
 
-Use the docs to distinguish project requirements from proposed approaches and open decisions. SpaceHey Toolbox is in the documentation stage. Begin scaffolding or implementation only when the user asks for it.
+Use the docs to distinguish project requirements from proposed approaches and open decisions. The homepage exists. Begin implementing individual tools only when the user asks for them.
+
+Do not create or include AI-generated assets anywhere in this project, including artwork drawn with code. Follow the asset curation guide for sources and permissions. Keep site copy lowercase and follow the 2003 personal website direction in the product brief.

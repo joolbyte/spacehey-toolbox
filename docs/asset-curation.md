@@ -1,5 +1,13 @@
 # Asset curation
 
+## No AI-generated assets
+
+This rule covers the site, the asset library, and contributions. Do not include AI-generated logos, icons, backgrounds, fonts, animations, or other media. It applies equally to graphics an AI draws in SVG, CSS, canvas, or other code. Use ordinary text and interface styling where artwork is unnecessary.
+
+Use human-made assets with a traceable source. Record provenance and permissions for site assets in the README and for library items in their catalog records. If authorship is unclear, check with the maintainer before inclusion. Converting a file or extracting a still frame for reduced motion preserves the original attribution and restrictions.
+
+## Library selection
+
 The initial collection is manually curated by the project maintainer. It covers blinkies, stamps, 88×31 web buttons, and other graphics suitable for profile decoration. Every published image needs a traceable source and a documented basis for the uses the Toolbox offers. Check the source's terms or the rights holder's permission before relying on a publicly accessible image URL.
 
 ## Catalog records

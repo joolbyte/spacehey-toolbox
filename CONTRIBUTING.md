@@ -1,6 +1,6 @@
 # Contributing to SpaceHey Toolbox
 
-SpaceHey Toolbox is in the documentation stage. This guide defines the intended Git and GitHub workflow for a public, maintainable project. Development commands will be documented alongside the first working application scaffold.
+See the [README](README.md) for local development and build instructions.
 
 ## Git and GitHub workflow
 
@@ -19,4 +19,4 @@ For interface changes, verify keyboard operation, focus, narrow-screen layout, a
 
 ## Licensing and launch
 
-SpaceHey Toolbox uses the [MIT License](LICENSE). Record separate terms and attribution for graphics and other third-party materials. [GitHub licensing guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+SpaceHey Toolbox uses the [MIT License](LICENSE). Do not submit AI-generated assets. Follow the [asset policy](docs/asset-curation.md). Record separate terms and attribution for graphics and other third-party materials. [GitHub licensing guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
