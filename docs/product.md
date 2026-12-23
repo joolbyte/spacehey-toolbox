@@ -41,6 +41,8 @@ Direct insertion from the library into either profile editor is a later enhancem
 
 ## Design direction
 
+Design like a personal webmaster in 2003. Use lowercase site copy, small pixel lettering, compact groups of underlined links, simple borders, and a dark tiled background. Keep the tone casual and welcoming. Preserve case in user content, code, URLs, and required credits. Avoid decorative game indicators and oversized navigation. Follow the [no AI-generated assets policy](asset-curation.md).
+
 Use SpaceHey, Neocities, and early-web personal pages as visual references. The Toolbox should feel personal and community-made, with its own recognizable identity, expressive palette, and room for user artwork. Keep the interface focused on making and browsing. Give the profile preview enough space to judge a layout, and adapt the workspace to narrow screens.
 
 Use labeled controls, visible keyboard focus, and text feedback for actions such as saving and copying. Support keyboard access to element selection, inspection, search, filtering, and editor commands. Preserve essential functionality with reduced-motion preferences and give users a way to browse animated graphics without continuous motion.
