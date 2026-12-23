@@ -1,9 +1,12 @@
+import { setupSelection } from './preview/selection.js'
 import { mountPreview } from './preview/profile.js'
 import { setupImport } from './preview/import.js'
 
 const workspace = document.getElementById('workspace')
 const frame = workspace.querySelector('iframe')
-setupImport(workspace, layout => mountPreview(frame, layout))
+const connect = setupSelection(frame)
+const previewLayout = layout => mountPreview(frame, layout, connect)
+setupImport(workspace, previewLayout)
 const menu = document.querySelector('nav')
 const notice = document.querySelector('section')
 const caption = document.querySelector('header')
@@ -14,7 +17,7 @@ function showPage() {
   const preview = selected && tool.id === 'visual'
   workspace.hidden = !preview
   document.body.classList.toggle('previewing', preview)
-  if (preview && !frame.srcdoc) mountPreview(frame)
+  if (preview && !frame.srcdoc) previewLayout(null)
   menu.hidden = selected
   notice.hidden = !selected || preview
   caption.textContent = selected ? 'under construction' : 'choose a tool'

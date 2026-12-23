@@ -38,3 +38,9 @@ The dialog retains all eight fields, the external files setting and the selected
 The source stays in memory. DOMPurify filters the preview HTML. Inline stylesheets render in the sandboxed frame. Scripts, links, embeds and external stylesheets are disabled. HTTPS images and font files, including CSS backgrounds, load by default. Uncheck the external files option before importing to block those requests. It does not enable CSS imports. These preview restrictions do not predict SpaceHey’s own filtering.
 
 For a regression check, import `<style>.mood b { color: purple }</style><b>hello</b>` in About Me and a different phrase in Music. Check the mood label, biography and music row, then switch to the default and back. Check that reopening preserves the fields and that an invalid picture leaves the current preview intact. Refresh should restore the blank profile.
+
+### Inspect the profile
+
+Hover to identify a region by its label and dashed outline. Click or tap to select it. The solid outline stays while you explore other regions. Click the same target again or press Escape in the preview to clear it. With keyboard focus on the preview, use the arrow keys to move through visible targets and Enter or Space to select. Loading another preview clears the selection.
+
+The target registry in `preview/targets.js` captures the sample structure before inserting imported HTML, then includes links and images inside the fields. Labels and outlines render in the Toolbox outside the frame. Check that selecting a contact link, a friend's picture, a comment heading and an imported image identifies the specific item without activating it. Verify alignment after scrolling and resizing.

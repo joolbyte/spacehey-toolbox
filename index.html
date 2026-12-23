@@ -55,7 +55,13 @@
             </div>
           </form>
         </dialog>
-        <iframe sandbox="allow-same-origin" title="sample spacehey profile"></iframe>
+        <div class="inspection" tabindex="0" role="group" aria-label="profile selection" aria-describedby="selection-help">
+          <iframe sandbox="allow-same-origin" tabindex="-1" title="sample spacehey profile"></iframe>
+          <div class="selection-box" aria-hidden="true" hidden><span></span></div>
+          <div class="hover-box" aria-hidden="true" hidden><span></span></div>
+          <output class="sr-only"></output>
+        </div>
+        <div id="selection-help">click to select · arrow keys to explore · enter to select · esc to clear</div>
         <div class="credits">contact icons by <a href="http://www.famfamfam.com/lab/icons/silk/">Mark James</a> (<a href="https://creativecommons.org/licenses/by/2.5/">cc by 2.5</a>)</div>
       </div>
       <section hidden>

@@ -1,3 +1,4 @@
+import { profileTargets, includeFieldTargets } from './targets.js'
 import { interests } from './fields.js'
 import styles from './profile.css?inline'
 
@@ -108,20 +109,19 @@ const observer = new ResizeObserver(entries => {
   }
 })
 
-export function mountPreview(frame, layout = null) {
+export function mountPreview(frame, layout, connect) {
   observer.disconnect()
   frame.style.height = layout ? '80svh' : ''
   frame.onload = () => {
     const doc = frame.contentDocument
-    if (!layout) {
-      observer.observe(doc.body)
-      return
-    }
-    if (layout.picture) doc.querySelector('.profile-pic img').src = layout.picture
+    const targets = profileTargets(doc)
+    if (!layout) observer.observe(doc.body)
+    if (layout?.picture) doc.querySelector('.profile-pic img').src = layout.picture
     // Insert sanitized nodes directly, without reparsing user strings in the page shell.
-    for (const [key, fragment] of layout.fragments) {
+    for (const [key, fragment] of layout?.fragments ?? []) {
       doc.querySelector(`[data-field="${key}"]`).replaceChildren(doc.importNode(fragment, true))
     }
+    connect(doc, includeFieldTargets(targets))
   }
   const remote = layout?.remote ? 'https:' : ''
   frame.srcdoc = `<!doctype html><html lang="en"><head>

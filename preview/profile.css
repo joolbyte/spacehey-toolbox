@@ -132,3 +132,7 @@ footer .links { font-size: .875em; margin: 16px 0 5px; }
   nav .links { display: flex; overflow-x: auto; gap: 5px; padding-left: 8px; }
   nav .links li:not(:last-child)::after { display: ruby; }
 }
+
+/* Keep the disabled search sample selectable as a single region. */
+nav form :disabled { pointer-events: none; }
+body { cursor: pointer; }
