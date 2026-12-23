@@ -27,6 +27,8 @@ SpaceHey confirms support for custom HTML and CSS. Before release, validate expo
 
 ## Shared preview and inspector
 
+Consult the [SpaceHey compatibility reference](spacehey-compatibility.md) for field boundaries, observed selectors, and the proposed shared preview and export workflow.
+
 Use one preview engine with representative sample content and profile structure. Keep selectors in a shared reference used by the preview, inspector, and visual controls. Test it against the SpaceHey markup that the project supports, since platform markup can change independently of the Toolbox.
 
 Render imported and authored content inside an isolated preview frame. Disable script execution by user content and keep the Toolbox interface and storage outside the frame's reach. Constrain preview navigation, external content, and any frame communication to the actions needed for rendering, selection, and inspection. Review treatment of remote images, fonts, and embeds before release. Document supported music providers and playback behavior after testing on SpaceHey and in the preview.

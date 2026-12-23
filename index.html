@@ -25,6 +25,39 @@
           browse blinkies, stamps and web buttons
         </a>
       </nav>
+      <div id="workspace" hidden>
+        <div class="toolbar">
+          <a href="#">back to all tools</a>
+          <span role="status">default profile preview</span>
+          <button class="compare" hidden></button>
+          <button class="import">import layout</button>
+        </div>
+        <dialog aria-labelledby="import-title">
+          <form autocomplete="off">
+            <h2 id="import-title">import layout</h2>
+            <p>paste your code from spacehey’s edit profile page. include the &lt;style&gt; tags with your css. leave any unused fields blank.</p>
+            <label>about me<textarea name="about" rows="9" autofocus spellcheck="false"></textarea></label>
+            <details>
+              <summary>who i'd like to meet &amp; interests</summary>
+            </details>
+            <label for="picture">profile picture (optional)</label>
+            <div class="picture-picker">
+              <input id="picture" name="picture" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif">
+              <button type="button" class="remove-picture" hidden>remove picture</button>
+            </div>
+            <label class="remote"><input type="checkbox" name="remote" checked> load external images and fonts over https</label>
+            <p>external files load from their hosts. your picture stays on this device. scripts, links and embeds stay inactive.</p>
+            <p>preview only. refreshing clears your import. nothing changes on spacehey.</p>
+            <div role="alert" tabindex="-1"></div>
+            <div class="actions">
+              <button type="button" class="cancel">cancel</button>
+              <button type="submit">import &amp; preview</button>
+            </div>
+          </form>
+        </dialog>
+        <iframe sandbox="allow-same-origin" title="sample spacehey profile"></iframe>
+        <div class="credits">contact icons by <a href="http://www.famfamfam.com/lab/icons/silk/">Mark James</a> (<a href="https://creativecommons.org/licenses/by/2.5/">cc by 2.5</a>)</div>
+      </div>
       <section hidden>
         <h2></h2>
         <p>this tool is still in the works.</p>
