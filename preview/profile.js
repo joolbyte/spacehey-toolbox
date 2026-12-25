@@ -101,21 +101,10 @@ const footer = `
   <p class="copyright"><a>©2020-2026 SpaceHey.com All Rights Reserved.</a></p>
 </footer>`
 
-// Measure only the default page. Imported viewport units must not resize their own frame.
-const observer = new ResizeObserver(entries => {
-  for (const { target } of entries) {
-    const frame = target.ownerDocument.defaultView?.frameElement
-    if (frame && target.offsetHeight) frame.style.height = target.offsetHeight + 'px'
-  }
-})
-
 export function mountPreview(frame, layout, connect) {
-  observer.disconnect()
-  frame.style.height = layout ? '80svh' : ''
   frame.onload = () => {
     const doc = frame.contentDocument
     const targets = profileTargets(doc)
-    if (!layout) observer.observe(doc.body)
     if (layout?.picture) doc.querySelector('.profile-pic img').src = layout.picture
     // Insert sanitized nodes directly, without reparsing user strings in the page shell.
     for (const [key, fragment] of layout?.fragments ?? []) {
@@ -123,7 +112,7 @@ export function mountPreview(frame, layout, connect) {
     }
     connect(doc, includeFieldTargets(targets))
   }
-  const remote = layout?.remote ? 'https:' : ''
+  const remote = layout?.remote !== false ? 'https:' : ''
   frame.srcdoc = `<!doctype html><html lang="en"><head>
     <meta charset="utf-8">
     <meta name="referrer" content="no-referrer">

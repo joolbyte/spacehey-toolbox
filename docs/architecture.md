@@ -19,7 +19,9 @@ CodeMirror separates language support and autocompletion into extensions. The ex
 
 Use one versioned layout model for both editors. The recommended model stores a stable layout ID and title, visual settings, hand-authored HTML and CSS, and schema version. Keep the editor viewport and similar workspace preferences independent of the layout content.
 
-A proposed approach is to compile visual settings into a generated stylesheet and preserve hand-authored HTML and CSS separately. Changing a visual control then requires no rewriting of arbitrary code. Apply generated CSS before custom CSS so the normal cascade determines precedence. Document that behavior next to the code editor. Where practical, preview and export should consume the same compiled result so they exercise the same content and rule ordering.
+The visual editor uses the version 1 model in `editor/project.ts`. It stores original field strings and visual settings separately. The editor keeps a bounded history of visual changes outside project content. Sanitized fragments, local picture URLs and remote access settings belong to the preview session. Persistent IDs, titles, backups and migration validation remain future work.
+
+The shared compiler produces CSS for an extra style block **at the end of About Me**. The preview adds it after that field’s imported content. Future export should append the same block to the unmodified source and retain the other seven destinations. Use the same field order and [cascade rules](spacehey-compatibility.md#visual-background-cascade) in both editors. An explicit visual edit should work on existing layouts, including common `body` shorthands. Placing low-specificity visual rules before the import would let those shorthands silently undo the edit.
 
 Treat imported profile snippets as hand-authored content. A versioned Toolbox project backup should round-trip both visual settings and custom code. Provide separate user-facing actions for downloading a project backup and copying a SpaceHey profile snippet. Validate imports, keep the currently saved project recoverable when an import fails, and define migrations when the format changes.
 

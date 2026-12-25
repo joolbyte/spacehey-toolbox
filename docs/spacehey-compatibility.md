@@ -49,10 +49,18 @@ Build on the [shared project and preview design](architecture.md). These are imp
 
 1. Give each of the eight editable fields a stable key. Store its hand-written source independently, including embedded styles and credits. Keep visual settings separate. A single global HTML string would lose paste destinations.
 2. Maintain one target registry for click selection, keyboard selection and code inspection. Record the display label, selector and optional content field. A style target such as the contact box needs no editable content field.
-3. Compile visual rules into one style block for About Me, before its hand-written source. Insert each other field's source at its own location. Preserve source order and test the cascade across fields. Specificity, importance and document order can all affect the result.
+3. Append visual rules to About Me in a separate style block after its hand-written source. Insert each other field's source at its own location. Preserve source order and test the cascade across fields. Specificity, importance and document order can all affect the result.
 4. Render those same field outputs in one isolated preview with representative page chrome and sample content. Keep selection outlines and editor controls out of exports. Change the frame width for mobile mode. Disable user scripts, prevent navigation and control remote resource loading.
 5. Offer a stylesheet-only copy action for users keeping their current bio. For content edits, label each changed output with its SpaceHey destination and explain what to append or replace. Never export sample values. Distinguish an intentional clearing of a field from an untouched field.
 6. Preserve the field sources and visual settings in versioned backups and when switching editors. Test that a visual change leaves hand-written code in every field intact.
+
+## Visual background cascade
+
+The preview inserts field styles in profile document order (interests, About Me, then Who I’d like to meet). Each field keeps its original source separately. The background controls read computed body styles before applying visual overrides and recheck them on frame resize. Simple HTTPS images and two-stop gradients map to the controls. Complex image stacks remain custom CSS until explicitly replaced.
+
+`compileVisual` emits only edited `background-*` longhands on `html body`, marked `!important`, at the end of About Me. This overrides ordinary styles and simple important `body` rules. Higher-priority important rules, including equally specific later rules in another field, can still win. The panel compares the generated and computed values after editing and reports mismatches. Reset removes the override, allowing the current imported styles to apply again. A full reset removes the whole generated block.
+
+Some layouts duplicate the body wallpaper on a fixed, full-screen `body::before` or `body::after`. The preview identifies these by matching computed images and nonpositive insets. While background edits exist, the compiler suppresses just the duplicate image. Reset restores it. Other fixed pseudo-element images can obscure changes and trigger a warning. This check cannot identify every overlay or animation. Preview-only selection and background isolation are excluded from compiled CSS.
 
 ## Verification plan
 

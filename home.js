@@ -1,11 +1,9 @@
-import { setupSelection } from './preview/selection.js'
-import { mountPreview } from './preview/profile.js'
+import { setupWorkspace } from './editor/workspace.tsx'
 import { setupImport } from './preview/import.js'
 
 const workspace = document.getElementById('workspace')
 const frame = workspace.querySelector('iframe')
-const connect = setupSelection(frame)
-const previewLayout = layout => mountPreview(frame, layout, connect)
+const previewLayout = setupWorkspace(frame, workspace.querySelector('.customize'))
 setupImport(workspace, previewLayout)
 const menu = document.querySelector('nav')
 const notice = document.querySelector('section')

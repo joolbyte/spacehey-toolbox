@@ -7,6 +7,7 @@ export function setupSelection(frame) {
   let targets = new Map()
   let current, selected, keyboard
   let pending = 0
+  let onSelect
 
   function paint(box, target, viewport) {
     box.hidden = !target
@@ -77,6 +78,7 @@ export function setupSelection(frame) {
 
   function choose(target) {
     selected = target
+    onSelect(target)
     feedback.textContent = target ? 'selected · ' + target.label : 'selection cleared'
     schedule()
   }
@@ -115,7 +117,8 @@ export function setupSelection(frame) {
   window.addEventListener('scroll', schedule, { passive: true })
   new ResizeObserver(schedule).observe(frame)
 
-  return function connect(doc, registry) {
+  return function connect(doc, registry, notify) {
+    onSelect = notify
     targets = registry
     current = selected = keyboard = null
     feedback.textContent = ''
@@ -149,5 +152,12 @@ export function setupSelection(frame) {
     doc.addEventListener('animationstart', schedule)
     doc.addEventListener('transitionrun', schedule)
     doc.fonts.ready.then(schedule)
+
+    return target => {
+      keyboard = null
+      point(null)
+      choose(target)
+      target.element.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }
   }
 }

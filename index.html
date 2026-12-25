@@ -47,7 +47,7 @@
             </div>
             <label class="remote"><input type="checkbox" name="remote" checked> load external images and fonts over https</label>
             <p>external files load from their hosts. your picture stays on this device. scripts, links and embeds stay inactive.</p>
-            <p>preview only. refreshing clears your import. nothing changes on spacehey.</p>
+            <p>importing starts a fresh layout. refreshing clears imports and edits. nothing changes on spacehey.</p>
             <div role="alert" tabindex="-1"></div>
             <div class="actions">
               <button type="button" class="cancel">cancel</button>
@@ -55,11 +55,14 @@
             </div>
           </form>
         </dialog>
-        <div class="inspection" tabindex="0" role="group" aria-label="profile selection" aria-describedby="selection-help">
-          <iframe sandbox="allow-same-origin" tabindex="-1" title="sample spacehey profile"></iframe>
-          <div class="selection-box" aria-hidden="true" hidden><span></span></div>
-          <div class="hover-box" aria-hidden="true" hidden><span></span></div>
-          <output class="sr-only"></output>
+        <div class="editor">
+          <div class="inspection" tabindex="0" role="group" aria-label="profile selection" aria-describedby="selection-help">
+            <iframe sandbox="allow-same-origin" tabindex="-1" title="sample spacehey profile"></iframe>
+            <div class="selection-box" aria-hidden="true" hidden><span></span></div>
+            <div class="hover-box" aria-hidden="true" hidden><span></span></div>
+            <output class="sr-only"></output>
+          </div>
+          <aside class="customize" aria-label="customize"></aside>
         </div>
         <div id="selection-help">click to select · arrow keys to explore · enter to select · esc to clear</div>
         <div class="credits">contact icons by <a href="http://www.famfamfam.com/lab/icons/silk/">Mark James</a> (<a href="https://creativecommons.org/licenses/by/2.5/">cc by 2.5</a>)</div>

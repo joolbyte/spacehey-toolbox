@@ -73,6 +73,17 @@ export function includeFieldTargets(targets) {
       targets.set(element, { element, field: target.field, label })
     }
   }
+  for (const target of targets.values()) {
+    const region = target.element.closest('nav, footer, .col, .contact, .table-section, .friends, .blurbs')
+    target.group = region?.matches('nav') ? 'navigation' :
+      region?.matches('footer') ? 'footer' :
+      region?.matches('.contact') ? 'contact' :
+      region?.matches('.table-section') ? 'interests' :
+      region?.matches('.friends') ? 'friends and comments' :
+      region?.matches('.blurbs') ? 'blurbs' :
+      region?.matches('.left') ? 'left column' :
+      region?.matches('.right') ? 'right column' : 'page'
+  }
   // Arrow keys follow document order, including repeated and imported elements.
   return new Map([...targets].sort(([a], [b]) =>
     a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1

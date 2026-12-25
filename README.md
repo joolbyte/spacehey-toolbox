@@ -1,6 +1,6 @@
 # SpaceHey Toolbox
 
-Open the visual profile editor at `/#visual` for the read-only default preview. The advanced editor and asset library still have under-construction views. See the [product brief](docs/product.md) for the planned features.
+Open the visual profile editor at `/#visual` to customize a page background or inspect a profile. The advanced editor and asset library still have under-construction views. See the [product brief](docs/product.md) for the planned features.
 
 ## Run locally
 
@@ -8,7 +8,7 @@ Use Node.js 24.14.1 (or run `nvm use`), then run `npm ci` and `npm run dev`. Ope
 
 ## Build and check
 
-Run `npm run build` and then `npm run preview`. Check the homepage at narrow and desktop widths, tab through the links, open each tool, refresh and return to the menu. Check “pause stars” and the reduced-motion setting. The homepage has no separate automated test command.
+Run `npm run check` for TypeScript and `npm test` for project, history and stylesheet tests. Run `npm run build` and then `npm run preview`. Check the homepage at narrow and desktop widths, tab through the links, open each tool, refresh and return to the menu. Check “pause stars” and the reduced-motion setting. The homepage has no separate automated test command.
 
 Serve the contents of `dist/` at the site root. Hash links work without server rewrites.
 
@@ -44,3 +44,14 @@ For a regression check, import `<style>.mood b { color: purple }</style><b>hello
 Hover to identify a region by its label and dashed outline. Click or tap to select it. The solid outline stays while you explore other regions. Click the same target again or press Escape in the preview to clear it. With keyboard focus on the preview, use the arrow keys to move through visible targets and Enter or Space to select. Loading another preview clears the selection.
 
 The target registry in `preview/targets.js` captures the sample structure before inserting imported HTML, then includes links and images inside the fields. Labels and outlines render in the Toolbox outside the frame. Check that selecting a contact link, a friend's picture, a comment heading and an imported image identifies the specific item without activating it. Verify alignment after scrolling and resizing.
+
+### Edit the page background
+
+The grouped element menu follows the preview selection and includes hidden regions. Choose **page background** to edit. Other regions are available for inspection. On narrow screens use **hide settings** for more preview space and **background only** to temporarily hide the profile where it covers the wallpaper.
+
+- Change the color with the swatch or enter a 3, 6 or 8 digit hex value. The color sits underneath the image or gradient. Choose **solid color** to remove that layer.
+- Choose **image url** and enter an HTTPS URL, or pick a linear or radial two-color gradient. Expand **placement** to set position, repeat, size and scrolling. Remote images load from their hosts unless disabled for the import.
+- Reset one edited CSS property or the entire page background. Undo with Ctrl/Cmd+Z and redo with Ctrl/Cmd+Shift+Z or Ctrl+Y. A continuous adjustment counts as one edit. Shortcuts in the import dialog still edit the pasted text.
+- The default and imported previews have independent histories in memory. A successful new import replaces the previous imported layout and its edits. Refresh clears both. Saving, exporting and editing other elements are outside this milestone.
+
+For a browser check, import `<style>body { background: #123456 linear-gradient(to right, red, blue) center / cover fixed } .contact { display: none }</style><b>hello</b>`. Select the hidden contact box from the menu, switch back, choose solid color and change the color. Compare, return, undo, redo and reset. Check the original gradient, biography and pasted source. Try `html:root body { background-color: red !important }` to verify override feedback. Repeat at phone width with the panel expanded and collapsed.
